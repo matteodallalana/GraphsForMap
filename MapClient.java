@@ -5,7 +5,7 @@ import java.util.Random;
 import java.util.HashMap;
 
 public class MapClient {
-    private static final String HOST = "127.0.0.1";
+    private static final String HOST = "192.168.4.44";
     private static final int PORTA = 9000;
 
     public static void main(String[] args) throws IOException {
@@ -21,7 +21,9 @@ public class MapClient {
         try (Client client = new Client()) {
             client.start(HOST, PORTA);
 
-            DungeonMap mappa = client.login(personaggio);
+            Random random = new Random();
+            int randomPlayer = random.nextInt(3);
+            DungeonMap mappa = client.login(randomPlayer);
 
             System.out.println("Personaggio " + personaggio + " collegato.");
             Thread.sleep(1000);
@@ -32,7 +34,6 @@ public class MapClient {
                 throw new IllegalStateException("La mappa non contiene nodi");
             }
 
-            // Secondo argomento facoltativo: nodo di partenza dell'MST.
             String radice = args.length > 1
                     ? args[1]
                     : mappa.getNodes().get(0);
@@ -48,7 +49,6 @@ public class MapClient {
             System.out.println("Minimum spanning tree con radice " + radice + ":");
             System.out.println(mst);
 
-            Random random = new Random();
             List<String> nodi = mappa.getNodes();
 
             String posizione = mappa.containsNode("0000") ? "0000" : radice;

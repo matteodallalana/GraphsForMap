@@ -33,8 +33,6 @@ public class Client implements AutoCloseable {
             throw new IllegalStateException("Connessione non avviata");
         }
 
-        // Se il protocollo richiede "login 0", sostituire la riga con:
-        // out.println("login " + personaggio);
         out.println("login," + personaggio);
 
         String risposta = readMessage();
