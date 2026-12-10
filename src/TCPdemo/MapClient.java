@@ -1,4 +1,9 @@
-﻿import java.io.IOException;
+﻿package TCPdemo;
+
+import Graphs.DungeonMap;
+import Graphs.NodeMap;
+
+import java.io.IOException;
 import java.util.List;
 import java.util.Random;
 
@@ -11,11 +16,6 @@ public class MapClient {
 
         Random random = new Random();
         int personaggio = random.nextInt(5);
-
-        if (personaggio < 0 || personaggio > 4) {
-            throw new IllegalArgumentException(
-                    "Il personaggio deve essere compreso tra 0 e 4");
-        }
 
         try (Client client = new Client()) {
 
@@ -109,7 +109,7 @@ public class MapClient {
                 List<String> percorso =
                         mappa.shortestPath(posizione, destinazione);
 
-                if (percorso == null || percorso.size() < 2) {
+                if (percorso.size() < 2) {
                     System.out.println(
                             "Nessun percorso disponibile da "
                                     + posizione + " a " + destinazione);
