@@ -1,4 +1,4 @@
-﻿package TCPdemo;
+package TCPdemo;
 
 import Graphs.DungeonMap;
 import Graphs.NodeMap;

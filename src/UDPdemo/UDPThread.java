@@ -1,10 +1,9 @@
 package UDPdemo;
 
-import javax.xml.crypto.Data;
 import java.io.IOException;
 import java.net.*;
 
-public class UDPThread {
+public class UDPThread extends Thread{
     private DatagramSocket socket;
     private boolean running;
     private byte[] buf = new byte[256];
@@ -25,7 +24,12 @@ public class UDPThread {
                 InetAddress address = packet.getAddress();
                 int port = packet.getPort();
 
-                String received = new String(buf);
+                String received = new String(buf, 0, buf.length);
+                System.out.println("SERVER: " + received);
+
+                if(received.equals("close")){
+                    running = false;
+                }
 
         }catch(IOException ioe) {
                 running = false;
