@@ -1,5 +1,3 @@
-package src;
-
 public class NodeMap {
     private final String id;
     private final int riga;
