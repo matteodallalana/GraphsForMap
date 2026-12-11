@@ -1,4 +1,4 @@
-package UDPdemo;
+package src.UDPdemo;
 
 import java.io.IOException;
 import java.net.*;

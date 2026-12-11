@@ -1,4 +1,4 @@
-package UDPdemo;
+package src.UDPdemo;
 
 public class Main {
     public static void main(String[] args){

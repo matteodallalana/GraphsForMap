@@ -1,3 +1,5 @@
+package src.Graphs;
+
 public class NodeMap {
     private final String id;
     private final int riga;
