@@ -1,4 +1,6 @@
-﻿import java.io.IOException;
+package src;
+
+import java.io.IOException;
 import java.util.List;
 import java.util.Random;
 
@@ -11,11 +13,6 @@ public class MapClient {
 
         Random random = new Random();
         int personaggio = random.nextInt(5);
-
-        if (personaggio < 0 || personaggio > 4) {
-            throw new IllegalArgumentException(
-                    "Il personaggio deve essere compreso tra 0 e 4");
-        }
 
         try (Client client = new Client()) {
 

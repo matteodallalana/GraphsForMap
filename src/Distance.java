@@ -1,3 +1,5 @@
+package src;
+
 public class Distance<T> {
     private T prev;
     private float distance;
